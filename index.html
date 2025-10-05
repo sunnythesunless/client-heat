@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Sentinels — Heatwave Survival India</title>
+    
+    <!-- Dark mode script to prevent FOUC -->
+    <script>
+      (function() {
+        try {
+          const darkModePreference = localStorage.getItem('dark-mode');
+          const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const shouldBeDark = darkModePreference === 'true' || (!darkModePreference && systemPrefersDark);
+          
+          if (shouldBeDark) {
+            document.documentElement.classList.add('dark');
+            document.body.style.backgroundColor = '#0f172a';
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.body.style.backgroundColor = '#ffffff';
+          }
+        } catch (e) {
+          // Fallback to light mode if anything goes wrong
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
